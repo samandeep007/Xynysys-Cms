@@ -1,0 +1,1 @@
+import fs from"node:fs";for(const f of["server/index.js","src/pages/AdminPage.jsx","API_ENDPOINTS.md"]){if(!fs.existsSync(new URL(`../${f}`,import.meta.url)))throw new Error(`Missing ${f}`)}console.log("CMS structure OK");

@@ -1,0 +1,30 @@
+{
+  "name": "xynysys-cms-admin-api",
+  "private": true,
+  "version": "5.11.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/index.js",
+    "build": "vite build",
+    "start": "node server/index.js --production",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "cloudinary": "^2.5.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^0.468.0",
+    "mongoose": "^8.8.3",
+    "multer": "^1.4.5-lts.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "resend": "^4.0.1",
+    "vite": "^6.0.5"
+  },
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "description": "Xynysys Content Operations \u2014 enterprise CMS, publishing, media, SEO and website operations."
+}

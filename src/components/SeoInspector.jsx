@@ -1,0 +1,7 @@
+import React from"react";
+import{CheckCircle2,AlertTriangle,Search,Globe2}from"lucide-react";
+import{scoreContent}from"../lib.js";
+export default function SeoInspector({form,set}){
+ const h=scoreContent(form);
+ return <aside className="seo-inspector"><div className="seo-score"><div className={`score-ring s${Math.floor(h.score/20)}`}><strong>{h.score}</strong><span>/100</span></div><div><span>CONTENT QUALITY</span><h3>{h.score>=85?"Ready to publish":h.score>=65?"Almost there":"Needs attention"}</h3></div></div><div className="seo-checks">{h.checks.map(([n,ok])=><div key={n}>{ok?<CheckCircle2/>:<AlertTriangle/>}<span>{n}</span><b>{ok?"Ready":"Missing"}</b></div>)}</div><div className="seo-fields"><label><span><Search/>SEO title</span><input value={form.seoTitle||""} onChange={e=>set("seoTitle",e.target.value)} maxLength={90}/><small>{(form.seoTitle||"").length}/90</small></label><label><span><Globe2/>Meta description</span><textarea value={form.seoDescription||""} onChange={e=>set("seoDescription",e.target.value)} maxLength={180}/><small>{(form.seoDescription||"").length}/180</small></label><label><span>Canonical URL</span><input value={form.canonicalUrl||""} onChange={e=>set("canonicalUrl",e.target.value)} placeholder="https://xynysys.com/…"/></label><label className="toggle-row"><input type="checkbox" checked={!!form.noIndex} onChange={e=>set("noIndex",e.target.checked)}/><span>Prevent search indexing</span></label></div></aside>
+}
